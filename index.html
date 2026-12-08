@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketSim — Investment Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="/script.js"></script>
+</head>
+<body data-page="dashboard">
+  <header class="topbar">
+    <a class="brand" href="/">MARKET<span>SIM</span></a>
+    <nav><a class="active" href="/">Overview</a><a href="/marketplace">Marketplace</a><a href="/portfolio">Portfolio</a><a href="/news">Simulated News</a></nav>
+    <div class="topbar-meta"><span class="live-dot"></span> SIMULATION <span class="day-chip" id="nav-day">Day 1</span></div>
+  </header>
+  <main class="page-shell">
+    <section class="page-heading">
+      <div><p class="eyebrow">PERSONAL INVESTMENT TERMINAL</p><h1>Market overview</h1><p class="muted">Practice portfolio decisions with real market data and a clearly labeled simulated market.</p></div>
+      <div class="clock-card"><span class="eyebrow">NEXT SIMULATED DAY</span><strong id="countdown">--:--</strong><small>One game day equals 20 real minutes</small></div>
+    </section>
+    <section class="metric-grid">
+      <article class="metric-card"><span>Total portfolio value</span><strong id="total-value">—</strong><small id="portfolio-return" class="muted">Awaiting market data</small></article>
+      <article class="metric-card"><span>Available cash</span><strong id="cash-value">—</strong><small class="muted">Ready to invest</small></article>
+      <article class="metric-card"><span>Total profit / loss</span><strong id="pnl-value">—</strong><small id="pnl-percent" class="muted">Since your first day</small></article>
+      <article class="metric-card"><span>Invested value</span><strong id="invested-value">—</strong><small id="sim-day">Simulated day 1</small></article>
+    </section>
+    <section class="market-strip" id="market-strip">
+      <article><span>S&amp;P 500 · SPY</span><strong data-market="S&P 500">—</strong><small data-market-change="S&P 500">Quote unavailable</small></article>
+      <article><span>Nasdaq · QQQ</span><strong data-market="Nasdaq">—</strong><small data-market-change="Nasdaq">Quote unavailable</small></article>
+      <article><span>Bitcoin</span><strong data-market="Bitcoin">—</strong><small data-market-change="Bitcoin">Quote unavailable</small></article>
+      <article><span>Gold</span><strong data-market="Gold">—</strong><small data-market-change="Gold">Quote unavailable</small></article>
+    </section>
+    <section class="content-grid dashboard-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><p class="eyebrow">ACCOUNT PERFORMANCE</p><h2>Portfolio value</h2></div><span class="pill">SIMULATED VALUE</span></div>
+        <div class="chart-wrap"><canvas id="portfolio-chart" aria-label="Portfolio value history"></canvas><p class="empty-state" id="portfolio-chart-empty">Your portfolio history will appear as the simulation runs.</p></div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">SIMULATED MARKET</p><h2>Top movers</h2></div><a class="text-link" href="/marketplace">View market →</a></div>
+        <div class="movers-columns"><div><h3>Top gainers</h3><div id="top-gainers" class="compact-list"><p class="muted">Loading quotes…</p></div></div><div><h3>Top losers</h3><div id="top-losers" class="compact-list"><p class="muted">Loading quotes…</p></div></div></div>
+      </article>
+      <article class="panel news-panel">
+        <div class="panel-heading"><div><p class="eyebrow">FICTIONAL SCENARIOS</p><h2>Latest simulated news</h2></div><a class="text-link" href="/news">All stories →</a></div>
+        <div id="dashboard-news" class="news-list"><p class="muted">Loading news…</p></div>
+      </article>
+    </section>
+    <p class="disclaimer">Prices marked simulated are game prices based on real provider data and historical market behavior. News is fictional and labeled SIMULATED NEWS. This is not financial advice.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulated News — MarketSim</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/script.js"></script>
+</head>
+<body data-page="news">
+  <header class="topbar">
+    <a class="brand" href="/">MARKET<span>SIM</span></a>
+    <nav><a href="/">Overview</a><a href="/marketplace">Marketplace</a><a href="/portfolio">Portfolio</a><a class="active" href="/news">Simulated News</a></nav>
+    <div class="topbar-meta"><span class="live-dot"></span> FICTIONAL FEED <span class="day-chip" id="nav-day">Day 1</span></div>
+  </header>
+  <main class="page-shell">
+    <section class="page-heading"><div><p class="eyebrow">FICTIONAL MARKET SCENARIOS</p><h1>Simulated news</h1><p class="muted">These fictional events can influence simulated prices. They are not real-world news.</p></div><span class="simulated-badge">SIMULATED NEWS ONLY</span></section>
+    <section class="panel news-filters">
+      <label class="search-box"><span>⌕</span><input id="news-search" type="search" placeholder="Search headline, article or symbol…"></label>
+      <label>Company / asset<select id="news-company"><option value="">All companies</option></select></label>
+      <label>Category<select id="news-category"><option value="">All categories</option><option>Economy</option><option>Technology</option><option>Automotive</option><option>Consumer Staples</option><option>Broad Market</option><option>Fixed Income</option><option>Digital Assets</option><option>Precious Metals</option><option>Real Estate</option></select></label>
+      <label>Sentiment<select id="news-sentiment"><option value="">All sentiment</option><option value="positive">Positive</option><option value="negative">Negative</option><option value="neutral">Neutral</option></select></label>
+    </section>
+    <section class="news-list full-news-list" id="news-feed"><article class="panel"><p class="muted">Loading simulated news…</p></article></section>
+    <p class="disclaimer">Every story in this feed is generated for the game, labeled SIMULATED NEWS, and must not be interpreted as actual reporting.</p>
+  </main>
+</body>
+</html>

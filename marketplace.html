@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketplace — MarketSim</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="/script.js"></script>
+</head>
+<body data-page="marketplace">
+  <header class="topbar">
+    <a class="brand" href="/">MARKET<span>SIM</span></a>
+    <nav><a href="/">Overview</a><a class="active" href="/marketplace">Marketplace</a><a href="/portfolio">Portfolio</a><a href="/news">Simulated News</a></nav>
+    <div class="topbar-meta"><span class="live-dot"></span> MARKET OPEN <span class="day-chip" id="nav-day">Day 1</span></div>
+  </header>
+  <main class="page-shell">
+    <section class="page-heading">
+      <div><p class="eyebrow">EXPLORE ASSET CLASSES</p><h1>Marketplace</h1><p class="muted">Quotes are sourced from market data providers. Simulated prices are clearly separated from real quotes.</p></div>
+      <div class="cash-banner">Available cash <strong id="cash-value">—</strong></div>
+    </section>
+    <section class="panel market-tools">
+      <label class="search-box"><span>⌕</span><input id="asset-search" type="search" placeholder="Search investments or symbols…" autocomplete="off"></label>
+      <div class="category-tabs" id="category-tabs">
+        <button class="selected" data-category="all">All assets</button><button data-category="stock">Stocks</button><button data-category="etf">ETFs</button><button data-category="cryptocurrency">Crypto</button><button data-category="commodity">Commodities</button><button data-category="bond">Bonds</button><button data-category="real_estate">Real estate</button>
+      </div>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Investment</th><th>Category</th><th>Real quote</th><th>Simulated price</th><th>Day change</th><th>Updated</th><th>Trade</th></tr></thead><tbody id="asset-table"><tr><td colspan="7" class="empty-cell">Loading market data…</td></tr></tbody></table></div>
+      <p class="data-note">Unavailable quotes remain unavailable; the simulator never substitutes invented prices.</p>
+    </section>
+    <section class="panel detail-chart-panel">
+      <div class="panel-heading"><div><p class="eyebrow">PRICE HISTORY</p><h2 id="asset-chart-title">Select an investment</h2></div><span class="pill">REAL &amp; SIMULATED SERIES</span></div>
+      <div class="chart-wrap"><canvas id="asset-chart"></canvas><p class="empty-state" id="asset-chart-empty">Choose Chart in a market row to view history.</p></div>
+    </section>
+    <p class="disclaimer">Market quotes can be delayed, unavailable, or subject to provider limits. Trading is simulated, uses the simulated price, and does not place real orders.</p>
+  </main>
+  <div class="modal-backdrop" id="trade-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="trade-title">
+      <button class="modal-close" id="close-trade" aria-label="Close dialog">×</button>
+      <p class="eyebrow" id="trade-side-label">SIMULATED ORDER</p><h2 id="trade-title">Trade investment</h2>
+      <p class="muted" id="trade-description"></p>
+      <label class="field-label" for="trade-quantity">Quantity (fractional shares supported)</label>
+      <input id="trade-quantity" type="number" min="0.000001" step="any" placeholder="e.g. 0.25">
+      <p id="trade-error" class="form-error" role="alert"></p>
+      <button class="primary-button full-width" id="submit-trade">Confirm trade</button>
+    </section>
+  </div>
+</body>
+</html>
